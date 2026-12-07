@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Moderation | CampusConnect</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .main-container {
+            width: 92%;
+            max-width: 1150px;
+            margin: 35px auto;
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 25px;
+        }
+
+        .sidebar {
+            background: #ffffff;
+            padding: 22px 15px;
+            border-radius: 14px;
+            border: 1px solid #e5eaf3;
+            height: max-content;
+        }
+
+        .sidebar h3 {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #64748b;
+            margin-bottom: 18px;
+            padding-left: 10px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px;
+            margin-bottom: 5px;
+            color: #53627a;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.selected {
+            background: #edf3ff;
+            color: #3569e8;
+            font-weight: 600;
+        }
+
+        .content h1 {
+            font-size: 29px;
+            color: #172b4d;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .report-card {
+            background: #ffffff;
+            border: 1px solid #e5eaf3;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 16px;
+        }
+
+        .report-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .report-type {
+            background: #edf3ff;
+            color: #3569e8;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .report-card h3 {
+            font-size: 17px;
+            color: #172b4d;
+            margin-bottom: 8px;
+        }
+
+        .report-card p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-dismiss {
+            background: #edf3ff;
+            color: #3569e8;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-remove {
+            background: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        body.dark-mode .sidebar,
+        body.dark-mode .report-card {
+            background: #172235;
+            border-color: #34445c;
+        }
+
+        body.dark-mode .sidebar a {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .sidebar a:hover,
+        body.dark-mode .sidebar a.selected {
+            background: #253652;
+            color: #7da5ff;
+        }
+
+        body.dark-mode .content h1,
+        body.dark-mode .report-card h3 {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .subtitle,
+        body.dark-mode .report-card p {
+            color: #a9b7ca;
+        }
+
+        body.dark-mode .report-type,
+        body.dark-mode .btn-dismiss {
+            background: #253652;
+            color: #8db0ff;
+        }
+
+        @media (max-width: 900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">Campus<span>Connect</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                <li><a href="admin-students.html">Students</a></li>
+                <li><a href="admin-moderation.html" class="active">Moderation</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button id="theme-toggle" class="theme-toggle">🌙</button>
+                <a href="login.html" class="register-btn">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <h3>ADMIN MENU</h3>
+            <a href="admin-dashboard.html">Dashboard Overview</a>
+            <a href="admin-students.html">Student Approvals</a>
+            <a href="admin-moderation.html" class="selected">Content Moderation</a>
+            <a href="index.html">View Student Portal</a>
+        </aside>
+
+        <main class="content">
+            <h1>Content Moderation</h1>
+            <p class="subtitle">Inspect reported questions and answers (including true author identities) and resolve flags.</p>
+
+            <div id="reportsContainer"></div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <a href="index.html" class="logo footer-logo">Campus<span>Connect</span></a>
+            <p>A student community platform for GGITS.</p>
+            <div class="footer-links">
+                <a href="about.html">About Us</a>
+                <a href="guidelines.html">Guidelines</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 CampusConnect | GGITS Student Portal</div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const reports = [
+            {
+                id: 1,
+                targetType: "QUESTION",
+                author: "rohan_dev (Posted Anonymously)",
+                reason: "Off-topic promotional link in question body",
+                excerpt: "Check out this external link for free gift cards..."
+            },
+            {
+                id: 2,
+                targetType: "ANSWER",
+                author: "vikram_mech",
+                reason: "Unhelpful / rude reply",
+                excerpt: "Why are you even asking such a basic question?"
+            }
+        ];
+
+        function resolveReport(id, action) {
+            const idx = reports.findIndex(r => r.id === id);
+            if (idx !== -1) {
+                reports.splice(idx, 1);
+                renderReports();
+            }
+        }
+
+        function renderReports() {
+            const box = document.getElementById("reportsContainer");
+            if (!reports.length) {
+                box.innerHTML = `<div class="report-card"><p>All content reports have been resolved.</p></div>`;
+                return;
+            }
+
+            box.innerHTML = reports.map(r => `
+                <div class="report-card">
+                    <div class="report-top">
+                        <span class="report-type">${r.targetType} REPORT</span>
+                        <span style="font-size:13px;color:#64748b;">Author: <strong>${r.author}</strong></span>
+                    </div>
+                    <h3>Reason: ${r.reason}</h3>
+                    <p>"${r.excerpt}"</p>
+                    <div class="report-actions">
+                        <button class="btn-dismiss" onclick="resolveReport(${r.id}, 'dismissed')">Dismiss Report</button>
+                        <button class="btn-remove" onclick="resolveReport(${r.id}, 'removed')">Remove Content</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        renderReports();
+    </script>
+
+</body>
+
+</html>
